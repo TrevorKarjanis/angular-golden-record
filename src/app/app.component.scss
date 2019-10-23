@@ -1,0 +1,92 @@
+$dark-rgb: #070C0E;
+$dark-color: rgba($dark-rgb, 1);
+$highlight-rgb: #E3D55B;
+$highlight-color: rgba($highlight-rgb, 1);
+
+// Initialize the grooves.
+$grooves: ();
+$groove-steps: 59;
+$groove-step-size: 70px / $groove-steps;
+$groove-color: black;
+$groove-variation: 0.3;
+$groove-max-transparency: 0.1;
+@for $i from 1 through $groove-steps {
+  $step: $groove-step-size * $i;
+  $transparency: 1 - $groove-variation * random();
+  @if ($i % 2 == 1) { $transparency: 1 - $transparency; }
+  $transparency: 1 - $transparency * $groove-max-transparency;
+  $grooves: append($grooves,(transparentize($groove-color,$transparency) $step), comma);
+};
+
+// Initialize the tracks.
+$tracks:();
+$tracks-num:7;
+$tracks-avail-size:65%;
+$tracks-start:30%;
+$track-size:$tracks-avail-size/$tracks-num;
+$track-variation:3%;
+$track-ridge-size:1%;
+$track-ridge-color:rgba(0,0,0,0.3);
+$track-ridge-blur:0.2%;
+@for $i from 1 through $tracks-num{
+  $cur-pos:$tracks-start+($i*$track-size);
+  $cur-pos:$cur-pos+(random()*$track-variation);
+  $tracks:append($tracks,(transparentize($track-ridge-color,1) $cur-pos - $track-ridge-blur),comma);
+  $tracks:append($tracks,($track-ridge-color $cur-pos),comma);
+  $cur-pos:$cur-pos+$track-ridge-size;
+  $tracks:append($tracks,($track-ridge-color $cur-pos),comma);
+  $tracks:append($tracks,(transparentize($track-ridge-color,1) $cur-pos+$track-ridge-blur),comma);
+}
+
+:host {
+  background: 
+    // Define the central hole and outer rim.
+    radial-gradient(
+      circle closest-side,
+      $dark-color 1%,
+      transparent 1.3%,
+      transparent 96%,
+      $dark-color 96.5%,
+      #000 96.5%
+    ),
+    // Define the tracks.
+    radial-gradient(circle closest-side, $tracks),
+    conic-gradient(
+      $dark-color 40deg,
+      $highlight-color 42deg,
+      $dark-color 44deg,
+      $dark-color 219deg,
+      $highlight-color 222deg,
+      $highlight-color 223deg,
+      $dark-color 228deg
+      ),
+    // Define the grooves.
+    repeating-radial-gradient(circle closest-side, $grooves),
+    // Define the horizontal reflection.
+    conic-gradient(
+      transparentize($highlight-color,1) 80deg,
+      transparentize($highlight-rgb,0.96) 90deg,
+      transparentize($highlight-color,1) 95deg,
+      transparentize($highlight-color,1) 260deg,
+      transparentize($highlight-color,0.96) 270deg,
+      transparentize($highlight-color,1) 285deg
+    ),
+    // Define the conical reflection.
+    conic-gradient(
+      transparentize($highlight-color,1),
+      transparentize($highlight-color,0.58) 20deg,
+      transparentize($highlight-color,0.51) 40deg,
+      transparentize(#57250E, 0.1) 70deg,
+      transparentize(#57250E, 0.58) 80deg,
+      //transparentize($highlight-color,1) 70deg,
+      transparentize($highlight-color,1) 180deg,
+      transparentize($highlight-color,0.82) 200deg,
+      transparentize($highlight-color,0.85) 210deg,
+      transparentize($highlight-color,1) 250deg
+    ),
+    black;
+  background-blend-mode: normal, normal, color-dodge, normal, normal;
+  display: block;
+  height: 100%;
+  width: 100%;
+}
