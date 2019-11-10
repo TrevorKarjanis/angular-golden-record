@@ -1,26 +1,5 @@
-$dark-rgb: #070C0E;
-$dark-color: rgba($dark-rgb, 1);
-$dark-gold-rgb: #E2AD39;
+$dark-color: #070C0E;
 $gold-color: #FDE7B5;
-
-// Initialize the tracks.
-$track-ridge-color: rgba(0,0,0,0.3);
-$tracks: ($track-ridge-color 20%, transparent 20%);
-$track-count: 1;
-$tracks-size: 0%;
-$track-size: $tracks-size / $track-count;
-$track-variation: 3%;
-$track-ridge-size: 0.8%;
-$track-ridge-blur: 0.2%;
-@for $i from 1 through $track-count {
-  $position: 30% + ($i * $track-size);
-  $position: $position + ($track-variation * random());
-  $tracks: append($tracks, (transparent $position - $track-ridge-blur), comma);
-  $tracks: append($tracks, ($track-ridge-color $position), comma);
-  $position: $position + $track-ridge-size;
-  $tracks: append($tracks, ($track-ridge-color $position), comma);
-  $tracks: append($tracks, (transparent $position + $track-ridge-blur), comma);
-}
 
 // Initialize the grooves.
 $grooves: ();
@@ -51,7 +30,15 @@ $groove-max-transparency: 0.1;
     // Define the grooves.
     repeating-radial-gradient(circle closest-side, $grooves),
     // Define the tracks.
-    radial-gradient(circle closest-side, $tracks),
+    radial-gradient(
+      circle closest-side,
+      rgba(0, 0, 0, 0.3) 20%,
+      transparent 20.13%,
+      transparent 31.13%,
+      rgba(0, 0, 0, 0.3) 31.33%,
+      rgba(0, 0, 0, 0.3) 32.13%,
+      transparent 32.33%
+    ),
     // Define the horizontal reflection.
     conic-gradient(
       transparent 80deg,
