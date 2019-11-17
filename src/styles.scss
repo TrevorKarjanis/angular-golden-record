@@ -1,0 +1,21 @@
+@import '@angular/material/prebuilt-themes/deeppurple-amber.css';
+
+body {
+  background: black;
+  height: 100vh;
+  margin: 0px;
+  width: 100vw;
+
+  .mat-snack-bar-container {
+    background-color: #000000;
+    color: #FDE7B5;
+    max-width: unset;
+    padding-left: 0px;
+    padding-right: 0px;
+    width: 100vw;
+  }
+
+  .mat-simple-snackbar {
+    justify-content: center;
+  }
+}
