@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BrowserModule, DomSanitizer } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { MatIconModule, MatSnackBarModule, MatIconRegistry } from '@angular/material';
+import { MatIconModule, MatIconRegistry } from '@angular/material';
 
 import { AppComponent } from './app.component';
 
@@ -13,8 +13,7 @@ import { AppComponent } from './app.component';
     BrowserModule,
     FormsModule,
     HttpClientModule,
-    MatIconModule,
-    MatSnackBarModule
+    MatIconModule
   ],
   declarations: [AppComponent],
   bootstrap: [AppComponent]
