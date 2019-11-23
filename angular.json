@@ -29,7 +29,10 @@
             "styles": [
               "src/styles.scss"
             ],
-            "scripts": []
+            "scripts": [
+              "scripts/prefixfree.js",
+              "scripts/conic-gradient.js"
+            ]
           },
           "configurations": {
             "production": {
