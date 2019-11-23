@@ -17,6 +17,7 @@ $groove-max-transparency: 0.1;
 };
 
 :host {
+  align-items: center;
   background:
     // Define the central hole and outer rim.
     radial-gradient(
@@ -48,7 +49,6 @@ $groove-max-transparency: 0.1;
       rgba($gold-color, 0.04) 270deg,
       transparent 285deg
     ),
-    // linear-gradient(235deg, transparent, 70%, $dark-gold-rgb),
     // Define the record shape and conical reflection.
     conic-gradient(
       #7F765E,
@@ -93,8 +93,14 @@ $groove-max-transparency: 0.1;
       #7F765E 360deg
     ),
     black;
-  background-blend-mode: normal, normal, normal, color-dodge, normal, normal;
-  display: block;
+  background-repeat: no-repeat;
+  display: flex;
   height: 100%;
+  justify-content: center;
   width: 100%;
+}
+
+mat-icon {
+  height: 50%;
+  width: 50%;
 }
