@@ -52,6 +52,11 @@
  */
 // import 'web-animations-js';  // Run `npm install --save web-animations-js`.
 
+/***************************************************************************************************
+ * Firefox requires these for conic gradients.
+ */
+import 'scripts/prefixfree.js';
+import 'scripts/conic-gradient.js';
 
 
 /***************************************************************************************************

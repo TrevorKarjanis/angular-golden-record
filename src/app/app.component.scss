@@ -104,3 +104,10 @@ mat-icon {
   height: 50%;
   width: 50%;
 }
+
+@media(max-width: 768px) {
+  mat-icon {
+    height: 75%;
+    width: 75%;
+  }
+}
