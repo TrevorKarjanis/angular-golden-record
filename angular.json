@@ -28,10 +28,6 @@
             ],
             "styles": [
               "src/styles.scss"
-            ],
-            "scripts": [
-              "scripts/prefixfree.js",
-              "scripts/conic-gradient.js"
             ]
           },
           "configurations": {
