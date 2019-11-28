@@ -13,6 +13,7 @@ if(!window.addEventListener) {
 var currentScript = document.currentScript;
 var self = window.StyleFix = {
 	// -prefix-free bug: Document.currentScript is null when executed in a module or with eval.
+	// https://github.com/LeaVerou/prefixfree/issues/6149
 	optIn: currentScript && currentScript.hasAttribute("data-prefix"),
 
 	link: function(link) {
