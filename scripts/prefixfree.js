@@ -10,8 +10,10 @@ if(!window.addEventListener) {
 	return;
 }
 
+var currentScript = document.currentScript;
 var self = window.StyleFix = {
-	optIn: document.currentScript.hasAttribute("data-prefix"),
+	// -prefix-free bug: Document.currentScript is null when executed in a module or with eval.
+	optIn: currentScript && currentScript.hasAttribute("data-prefix"),
 
 	link: function(link) {
 		var url = link.href || link.getAttribute('data-href');
@@ -134,7 +136,7 @@ var self = window.StyleFix = {
 
 		// Inline styles
 		$('[style]').forEach(StyleFix.styleAttribute);
-		
+
 		var event = document.createEvent('Event');
 		event.initEvent('StyleFixProcessed', true, true);
 		document.dispatchEvent(event);
