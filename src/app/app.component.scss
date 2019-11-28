@@ -108,6 +108,7 @@ mat-icon {
 @media(max-width: 768px) {
   mat-icon {
     height: 75%;
+    max-width: 75vh;
     width: 75%;
   }
 }
