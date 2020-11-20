@@ -101,14 +101,7 @@ $groove-max-transparency: 0.1;
 }
 
 mat-icon {
-  height: 50%;
-  width: 50%;
-}
-
-@media(max-width: 768px) {
-  mat-icon {
-    height: 75%;
-    max-width: 75vh;
-    width: 75%;
-  }
+  height: 65%;
+  max-width: 75vh;
+  width: 65%;
 }
