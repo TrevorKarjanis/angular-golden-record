@@ -92,7 +92,6 @@
       }
     }
   },
-  "defaultProject": "angular-golden-record",
   "cli": {
     "analytics": "db885312-a097-4478-b8ce-c64a90614dc5"
   }
